@@ -129,6 +129,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -172,3 +174,15 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Credentials and private keys
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Database dumps and backups
+*.sql
+*.dump
+*.bak

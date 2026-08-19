@@ -17,8 +17,8 @@ A simple Flask-based Tic-Tac-Toe web application that lets two players play in t
 
 ## Requirements
 
-- Python 3.8 or newer
-- Flask
+- Python 3.9 or newer
+- Dependencies locked in `requirements.txt`
 
 ## Installation
 
@@ -29,10 +29,10 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-2. Install Flask:
+2. Install the locked dependencies:
 
 ```bash
-pip install Flask
+pip install --require-hashes -r requirements.txt
 ```
 
 ## Run the App
@@ -45,6 +45,10 @@ python main.py
 
 Open the browser at `http://127.0.0.1:5000/` to play.
 
+The built-in server runs with debug mode disabled and is intended only for
+local development. For a deployment, import `main:app` from a production WSGI
+server instead of exposing the Flask development server.
+
 ## How to Play
 
 - Click on an empty cell to place the current player's mark.
@@ -54,4 +58,5 @@ Open the browser at `http://127.0.0.1:5000/` to play.
 ## Notes
 
 - This version does not include win detection or draw logic; it is a basic interactive board.
-- The game state is stored in the server memory, so refreshing the page preserves the current game until reset.
+- The game state is shared in the server memory, so refreshing the page preserves the current game until reset.
+- The in-memory state is synchronized between concurrent requests but is not persisted across server restarts.
